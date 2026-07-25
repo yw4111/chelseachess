@@ -30,9 +30,24 @@ export const homeFaqs: Faq[] = [
       'A handpicked team including founder Cosima, who represented England at World and European Championships, and Grandmaster Ravi Haria, who has represented England at the Olympiad and FIDE World Cup.',
   },
   {
-    question: 'How do I book a lesson?',
+    question: 'How do I book a trial lesson?',
     answer:
-      'Call 020 3355 5451, email lessons@chelseachess.co.uk or use the contact form, and we will pair you with the right coach.',
+      'Call 020 3355 5451, email lessons@chelseachess.co.uk or use the contact form. Tell us who the lessons are for and your experience, and we will pair you with the right coach.',
+  },
+  {
+    question: 'Do you teach complete beginners?',
+    answer:
+      'Yes. Our coaches teach everyone from complete beginners to advanced players, both children and adults. We start with the basics and build confidence at your pace.',
+  },
+  {
+    question: 'What areas do you cover for in person lessons?',
+    answer:
+      'We teach in person across London, including Chelsea, Kensington and the surrounding South West London areas, at your home, a cafe, a pub or a library. Online lessons are available worldwide.',
+  },
+  {
+    question: 'Do you teach adults as well as children?',
+    answer:
+      'Yes. We teach children from as young as 4 and adults of every level, whether you are learning for the first time or returning to the game.',
   },
 ];
 
@@ -56,6 +71,29 @@ export const lessonsFaqs: Faq[] = [
     question: 'How are students matched with a coach?',
     answer:
       'Contact us and we will personally pair you with the right coach for your age, level and goals.',
+  },
+];
+
+export const pricingFaqs: Faq[] = [
+  {
+    question: 'How much are chess lessons at Chelsea Chess?',
+    answer:
+      'In person lessons start from £45 an hour and online lessons from £38 an hour, one to one.',
+  },
+  {
+    question: 'How much do the chess clubs cost?',
+    answer:
+      'Children’s club sessions are £30 as a one off, or £25 per session when booked as a block. The adult club night is £5 a ticket.',
+  },
+  {
+    question: 'How much is Grandmaster coaching?',
+    answer:
+      'Grandmaster coaching, school programmes and corporate chess clubs are priced on enquiry. Contact us and we will give you a quote.',
+  },
+  {
+    question: 'Do you offer a free trial lesson?',
+    answer:
+      'Get in touch to arrange a first lesson and we will pair you with the right coach for your age and level.',
   },
 ];
 

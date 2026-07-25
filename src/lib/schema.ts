@@ -3,6 +3,7 @@ import { lessons } from '../data/lessons';
 import { clubs } from '../data/clubs';
 import { coaches, founder } from '../data/coaches';
 import { posts } from '../data/posts';
+import { testimonials } from '../data/testimonials';
 import type { Lesson } from '../data/lessons';
 import type { Club } from '../data/clubs';
 import type { Coach } from '../data/coaches';
@@ -33,13 +34,50 @@ export function organizationSchema() {
     url: SITE,
     email: business.email,
     telephone: business.phoneHref,
+    priceRange: business.priceRange,
     foundingDate: String(business.founded),
     founder: { '@id': coachId(founder.slug) },
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: business.address.addressLocality,
+      addressRegion: business.address.addressRegion,
+      addressCountry: business.address.addressCountry,
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: business.geo.latitude,
+      longitude: business.geo.longitude,
+    },
+    hasMap: business.mapUrl,
     areaServed,
-    knowsAbout: ['Chess', 'Chess coaching', 'Chess clubs', 'Junior chess'],
+    knowsAbout: ['Chess', 'Chess coaching', 'Chess clubs', 'Junior chess', 'Online chess lessons'],
+    makesOffer: [
+      {
+        '@type': 'Offer',
+        name: 'In person chess lessons',
+        price: business.pricing.inPersonFrom,
+        priceCurrency: business.pricing.currency,
+      },
+      {
+        '@type': 'Offer',
+        name: 'Online chess lessons',
+        price: business.pricing.onlineFrom,
+        priceCurrency: business.pricing.currency,
+      },
+    ],
     employee: coaches.map((c) => ({ '@id': coachId(c.slug) })),
   };
   if (business.sameAs.length) node.sameAs = [...business.sameAs];
+  // Real testimonials only. No numeric rating is published, so a Review is
+  // included without a fabricated reviewRating and no AggregateRating is added.
+  if (testimonials.length) {
+    node.review = testimonials.map((t) => ({
+      '@type': 'Review',
+      reviewBody: t.quote,
+      author: { '@type': 'Person', name: t.author },
+      itemReviewed: { '@id': `${SITE}/#business` },
+    }));
+  }
   return node;
 }
 
@@ -53,8 +91,10 @@ export function coachPersonSchema(coach: Coach) {
     name: coach.name,
     jobTitle: coach.role,
     description: coach.bio,
+    url: `${SITE}/team/${coach.slug}`,
+    mainEntityOfPage: `${SITE}/team/${coach.slug}`,
     worksFor: { '@id': `${SITE}/#business` },
-    knowsAbout: 'Chess',
+    knowsAbout: ['Chess', 'Chess coaching', 'Chess strategy'],
   };
 }
 

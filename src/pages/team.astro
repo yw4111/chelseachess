@@ -34,10 +34,14 @@ const schema = coaches.filter((c) => !c.founder).map((c) => coachPersonSchema(c)
         {
           coaches.map((c) => (
             <article class="coach-card">
-              <Placeholder ratio="1 / 1" label="Portrait" class="coach-card__photo" />
+              <a href={withBase(`/team/${c.slug}/`)} class="coach-card__photolink" aria-label={`${c.name}, ${c.role}`}>
+                <Placeholder ratio="1 / 1" label="Portrait" class="coach-card__photo" />
+              </a>
               <div class="coach-card__body">
                 <div class="coach-card__head">
-                  <h2 class="coach-card__name">{c.name}</h2>
+                  <h2 class="coach-card__name">
+                    <a href={withBase(`/team/${c.slug}/`)}>{c.name}</a>
+                  </h2>
                   <span class="coach-card__role">{c.role}</span>
                 </div>
                 <ul class="ticklist coach-card__highlights">
@@ -46,6 +50,9 @@ const schema = coaches.filter((c) => !c.founder).map((c) => coachPersonSchema(c)
                   ))}
                 </ul>
                 <p class="coach-card__bio">{c.bio}</p>
+                <a class="coach-card__more" href={withBase(`/team/${c.slug}/`)}>
+                  Read {c.name}’s profile &rarr;
+                </a>
               </div>
             </article>
           ))
@@ -97,6 +104,23 @@ const schema = coaches.filter((c) => !c.founder).map((c) => coachPersonSchema(c)
 
   .coach-card__body {
     padding: 1.35rem;
+  }
+
+  .coach-card__name a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .coach-card__name a:hover {
+    color: var(--petrol);
+  }
+
+  .coach-card__more {
+    display: inline-block;
+    margin-top: 0.85rem;
+    font-weight: 600;
+    color: var(--petrol);
+    font-size: 0.92rem;
   }
 
   .coach-card__head {

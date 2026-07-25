@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import { business } from '../../data/business';
+import { coaches, founder } from '../../data/coaches';
+import { coachPersonSchema } from '../../lib/schema';
+import { withBase } from '../../lib/paths';
+
+export function getStaticPaths() {
+  return coaches.map((coach) => ({ params: { slug: coach.slug }, props: { coach } }));
+}
+
+const { coach } = Astro.props;
+const others = coaches.filter((c) => c.slug !== coach.slug).slice(0, 4);
+// Founder's node already ships on every page via BaseLayout, so only add this
+// coach's node here when they are not the founder (avoids a duplicate @id).
+const schema = coach.slug === founder.slug ? [] : [coachPersonSchema(coach)];
+---
+
+<BaseLayout
+  title={`${coach.name} | Chelsea Chess coach`}
+  description={coach.bio}
+  path={`/team/${coach.slug}/`}
+  schema={schema}
+>
+  <article>
+    <section class="section coach-hero">
+      <div class="wrap coach-hero__grid">
+        <Placeholder ratio="1 / 1" label={`Portrait of ${coach.name}`} class="coach-hero__photo" />
+        <div>
+          <p class="breadcrumb"><a href={withBase('/team/')}>Our team</a></p>
+          <h1>{coach.name}</h1>
+          <p class="coach-role">{coach.role}</p>
+          <ul class="ticklist coach-highlights">
+            {coach.highlights.map((h) => <li>{h}</li>)}
+          </ul>
+          <a class="btn btn--primary" href={withBase('/contact/')}>Book a lesson with {coach.name}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--paper">
+      <div class="wrap coach-bio">
+        <h2>About {coach.name}</h2>
+        <p>{coach.bio}</p>
+        <p class="muted">
+          {coach.name} coaches for Chelsea Chess, in person across London and
+          online. To arrange a lesson, call {business.phoneDisplay} or email
+          {' '}{business.email} and we will match you with the right coach.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2 class="center">More of our coaches</h2>
+        <div class="grid grid--3 more-coaches">
+          {
+            others.map((c) => (
+              <a class="coach-mini" href={withBase(`/team/${c.slug}/`)}>
+                <Placeholder ratio="1 / 1" label="Portrait" class="coach-mini__photo" />
+                <span class="coach-mini__name">{c.name}</span>
+                <span class="coach-mini__role">{c.role}</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .coach-hero__grid {
+    display: grid;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+  }
+
+  @media (min-width: 44rem) {
+    .coach-hero__grid {
+      grid-template-columns: 0.7fr 1.3fr;
+    }
+  }
+
+  .breadcrumb {
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .coach-role {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 1rem;
+  }
+
+  .coach-highlights {
+    margin-bottom: 1.5rem;
+  }
+
+  .coach-bio {
+    max-width: 44rem;
+  }
+
+  .coach-bio p {
+    font-size: 1.08rem;
+  }
+
+  .more-coaches {
+    margin-top: 1.5rem;
+  }
+
+  .coach-mini {
+    text-align: center;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .coach-mini__photo {
+    margin-bottom: 0.6rem;
+  }
+
+  .coach-mini__name {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+
+  .coach-mini__role {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .coach-mini:hover .coach-mini__name {
+    color: var(--petrol);
+  }
+</style>

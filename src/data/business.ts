@@ -12,7 +12,18 @@ export const business = {
   phoneDisplay: '020 3355 5451',
   phoneHref: '+442033555451',
   email: 'lessons@chelseachess.co.uk',
-  // No single office address is published. Clubs run at venues in Chelsea.
+  // No single office address is published. Clubs run at venues in Chelsea, so
+  // the location is given at area level (Chelsea, London) rather than a fake
+  // street address. Owner to confirm a postal address if they want one shown.
+  address: {
+    addressLocality: 'Chelsea',
+    addressRegion: 'London',
+    addressCountry: 'GB',
+  },
+  // Approximate area-level coordinate for Chelsea, SW London.
+  geo: { latitude: 51.4875, longitude: -0.1687 },
+  mapUrl: 'https://www.google.com/maps/search/?api=1&query=Chelsea+London',
+  priceRange: '££',
   areaServed: ['Chelsea', 'Kensington', 'South West London', 'London'],
   areaServedDisplay: 'Chelsea, Kensington and across London, with online lessons worldwide',
   customers: ['Children', 'Adults', 'Schools', 'Companies'],

@@ -1,0 +1,135 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FaqBlock from '../components/FaqBlock.astro';
+import { business } from '../data/business';
+import { pricingFaqs } from '../data/faqs';
+import { faqSchema } from '../lib/schema';
+import { withBase } from '../lib/paths';
+
+const { currencySymbol } = business.pricing;
+const rows = [
+  { name: 'In person lessons', detail: 'One to one, across Chelsea, Kensington and South West London', price: `From ${currencySymbol}45 / hour`, href: '/lessons/private-chess-lessons/' },
+  { name: 'Online lessons', detail: 'One to one, worldwide, over Google Meet and lichess.org', price: `From ${currencySymbol}38 / hour`, href: '/lessons/online-chess-lessons/' },
+  { name: 'Children’s chess club', detail: 'Weekly group sessions, ages 5 to 10 and 11 to 18', price: `${currencySymbol}30 session, ${currencySymbol}25 in a block`, href: '/clubs/childrens-chess-club-5-10/' },
+  { name: 'Adult club night', detail: 'Monthly, at The Cadogan Arms', price: `${currencySymbol}5 ticket`, href: '/clubs/adult-chess-club/' },
+  { name: 'Grandmaster coaching', detail: 'For ambitious and titled players', price: 'On enquiry', href: '/lessons/grandmaster-coaching/' },
+  { name: 'Chess in schools', detail: 'Lunchtime, after school and enrichment programmes', price: 'On enquiry', href: '/lessons/chess-in-schools/' },
+  { name: 'Corporate chess clubs', detail: 'Workshops, weekly clubs and tournaments', price: 'On enquiry', href: '/lessons/corporate-chess-clubs/' },
+];
+
+const schema = [faqSchema(pricingFaqs)];
+---
+
+<BaseLayout
+  title="Pricing | Chelsea Chess"
+  description="Chelsea Chess pricing: in person lessons from £45/hr, online lessons from £38/hr, children's clubs £30 (£25 in a block), adult club night £5. Grandmaster, school and corporate on enquiry."
+  path="/pricing/"
+  schema={schema}
+>
+  <section class="section section--petrol">
+    <div class="wrap">
+      <div class="section-head">
+        <h1>Simple, transparent pricing</h1>
+        <p class="lede" style="color: var(--stone);">
+          Clear rates for lessons and clubs, with no packages or tie ins. Just book
+          the sessions you need.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="price-table">
+        {
+          rows.map((r) => (
+            <a class="price-row" href={withBase(r.href)}>
+              <div class="price-row__main">
+                <span class="price-row__name">{r.name}</span>
+                <span class="price-row__detail">{r.detail}</span>
+              </div>
+              <span class="price-row__price">{r.price}</span>
+            </a>
+          ))
+        }
+      </div>
+      <p class="price-note muted">
+        To book or ask about pricing, call {business.phoneDisplay} or email
+        {' '}{business.email}.
+      </p>
+      <p><a class="btn btn--primary" href={withBase('/contact/')}>Book a trial lesson</a></p>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="wrap price-faq">
+      <div class="section-head"><h2>Pricing questions</h2></div>
+      <FaqBlock faqs={pricingFaqs} heading="" level="h2" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .price-table {
+    max-width: 52rem;
+    margin: 0 auto;
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--paper);
+  }
+
+  .price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 1.35rem;
+    border-bottom: 1px solid var(--hairline);
+    text-decoration: none;
+    color: var(--ink);
+    transition: background 0.15s ease;
+  }
+
+  .price-row:last-child {
+    border-bottom: none;
+  }
+
+  .price-row:hover {
+    background: var(--stone-bg);
+  }
+
+  .price-row__main {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .price-row__name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.1rem;
+  }
+
+  .price-row__detail {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .price-row__price {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--petrol);
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  .price-note {
+    max-width: 52rem;
+    margin: 1.5rem auto;
+    text-align: center;
+  }
+
+  .price-faq {
+    max-width: 48rem;
+  }
+</style>
