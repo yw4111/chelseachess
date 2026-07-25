@@ -1,0 +1,499 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Placeholder from '../components/Placeholder.astro';
+import FaqBlock from '../components/FaqBlock.astro';
+import { business } from '../data/business';
+import { lessons } from '../data/lessons';
+import { clubs } from '../data/clubs';
+import { founder } from '../data/coaches';
+import { testimonials } from '../data/testimonials';
+import { homeFaqs } from '../data/faqs';
+import { faqSchema } from '../lib/schema';
+import { withBase } from '../lib/paths';
+
+const schema = [faqSchema(homeFaqs)];
+
+const programs = lessons.filter((l) =>
+  ['chess-lessons-for-children', 'adult-chess-lessons', 'private-chess-lessons',
+   'online-chess-lessons', 'grandmaster-coaching', 'chess-in-schools'].includes(l.slug),
+);
+
+const whyUs = [
+  { t: 'Coaches who compete', d: 'Learn from players who have represented England and France internationally, including a Grandmaster.' },
+  { t: 'Matched to the player', d: 'We personally pair every student with the right coach for their age, level and goals.' },
+  { t: 'In person or online', d: 'One to one across Chelsea and Kensington, or online anywhere in the world.' },
+  { t: 'From age 5 to adult', d: 'Fun, patient teaching for children and a serious path for improving adults.' },
+];
+---
+
+<BaseLayout
+  title="Chelsea Chess | Chess lessons and clubs in London"
+  description="Chess lessons for every age. Private lessons across Chelsea and Kensington from £45/hr, online from £38, weekly children's clubs, Grandmaster coaching, school and corporate programmes. Call 020 3355 5451."
+  path="/"
+  schema={schema}
+>
+  <!-- HERO -->
+  <section class="section hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">{business.establishedLabel} &middot; South West London &amp; online worldwide</p>
+        <h1>Chess lessons for every age, from your first move to your first tournament win</h1>
+        <p class="hero-sub">
+          Chelsea Chess pairs children and adults with experienced coaches for one
+          to one lessons, in person across Chelsea and Kensington, or online
+          anywhere in the world.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href={withBase('/contact/')}>Book a trial lesson</a>
+          <a class="btn btn--ghost" href="#pricing">See pricing</a>
+        </div>
+        <div class="hero-stats">
+          <div><span class="hero-stats__n">£{business.pricing.onlineFrom}</span><span class="hero-stats__l">Online lessons from</span></div>
+          <div><span class="hero-stats__n">All levels</span><span class="hero-stats__l">Beginner to advanced</span></div>
+          <div><span class="hero-stats__n">Ages 5+</span><span class="hero-stats__l">Children &amp; adults</span></div>
+        </div>
+      </div>
+      <Placeholder ratio="4 / 5" label="Coach teaching a student" class="hero-photo" />
+    </div>
+  </section>
+
+  <!-- PROGRAMS -->
+  <section class="section" id="programs">
+    <div class="wrap">
+      <div class="section-head" style="text-align:left; max-width:38rem; margin-inline:0;">
+        <h2>Lessons for every kind of player</h2>
+        <p class="lede muted">
+          Whether you're a parent looking for after school coaching, an adult
+          picking chess back up, or a school wanting a chess programme, we have a
+          format for you.
+        </p>
+      </div>
+      <div class="programs-grid">
+        {
+          programs.map((p) => (
+            <a class="program-card" href={withBase(`/lessons/${p.slug}/`)}>
+              <span class="program-card__icon" aria-hidden="true"></span>
+              <h3>{p.shortName}</h3>
+              <p>{p.summary}</p>
+              <span class="program-card__cta" aria-hidden="true">
+                {p.priceFrom ? `From £${p.priceFrom}` : 'On enquiry'} &rarr;
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="section section--paper">
+    <div class="wrap">
+      <div class="section-head" style="text-align:left; max-width:38rem; margin-inline:0;">
+        <h2>Why families and adult players choose Chelsea Chess</h2>
+      </div>
+      <div class="why-grid">
+        {
+          whyUs.map((w) => (
+            <div class="why-item">
+              <h3>{w.t}</h3>
+              <p>{w.d}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- CLUB -->
+  <section class="section" id="club">
+    <div class="wrap club-grid">
+      <Placeholder ratio="4 / 3" label="Children's chess club session" class="club-photo" />
+      <div>
+        <p class="eyebrow">Chess club</p>
+        <h2>Weekly clubs for young players and adults, by age and level</h2>
+        <p class="muted club-intro">
+          Beyond one to one lessons, our clubs give players a regular group setting
+          to practise, compete and make friends who also love the game.
+        </p>
+        <div class="club-links">
+          {
+            clubs.map((c) => (
+              <a class="club-link" href={withBase(`/clubs/${c.slug}/`)}>
+                <span>{c.shortName}</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section section--paper">
+    <div class="wrap">
+      <div class="section-head"><h2>What students and parents say</h2></div>
+      <div class="testimonial-grid">
+        {
+          testimonials.map((t) => (
+            <blockquote class="tcard">
+              <p class="tcard__quote">&ldquo;{t.quote}&rdquo;</p>
+              <p class="tcard__name">{t.author}</p>
+            </blockquote>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <div class="section-head"><h2>Simple, transparent pricing</h2></div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>In person lessons</h3>
+          <p class="price-card__where">Chelsea, Kensington and South West London</p>
+          <p class="price-card__amt"><span class="price-card__num">£{business.pricing.inPersonFrom}</span> / hour</p>
+          <a class="btn btn--primary" href={withBase('/lessons/private-chess-lessons/')}>See in person lessons</a>
+        </div>
+        <div class="price-card">
+          <h3>Online lessons</h3>
+          <p class="price-card__where">Anywhere in the world, via Google Meet and lichess.org</p>
+          <p class="price-card__amt"><span class="price-card__num">£{business.pricing.onlineFrom}</span> / hour</p>
+          <a class="btn btn--ghost" href={withBase('/lessons/online-chess-lessons/')}>See online lessons</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--paper" id="faq">
+    <div class="wrap faq-wrap">
+      <div class="section-head"><h2>Frequently asked questions</h2></div>
+      <FaqBlock faqs={homeFaqs} heading="" level="h3" />
+    </div>
+  </section>
+
+  <!-- CONTACT / CTA -->
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="cta">
+        <h2>Ready for your first lesson?</h2>
+        <p>
+          Tell us who the lessons are for and your experience so far, and we will
+          personally pair you with the right coach.
+        </p>
+        <div class="cta__actions">
+          <a class="btn btn--primary" href={withBase('/contact/')}>Book a trial lesson</a>
+          <a class="btn btn--ghost" href={`tel:${business.phoneHref}`}>Call {business.phoneDisplay}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* HERO */
+  .hero {
+    padding-top: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .hero-grid {
+    display: grid;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  @media (min-width: 52rem) {
+    .hero-grid {
+      grid-template-columns: 1.05fr 0.95fr;
+    }
+  }
+
+  .hero-sub {
+    font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+    color: var(--muted);
+    max-width: 34rem;
+    margin: 0 0 1.75rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: clamp(1.25rem, 4vw, 2.5rem);
+    justify-content: start;
+  }
+
+  .hero-stats__n {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--petrol);
+  }
+
+  .hero-stats__l {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  /* PROGRAMS */
+  .programs-grid {
+    display: grid;
+    gap: var(--gap);
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 40rem) {
+    .programs-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .program-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    background: var(--paper);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    text-decoration: none;
+    color: var(--ink);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .program-card:hover {
+    border-color: var(--petrol);
+    transform: translateY(-2px);
+  }
+
+  .program-card__icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: oklch(0.9 0.03 155);
+    margin-bottom: 0.6rem;
+    position: relative;
+  }
+
+  .program-card__icon::after {
+    content: '';
+    position: absolute;
+    inset: 10px;
+    background: var(--petrol);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
+  .program-card h3 {
+    margin: 0;
+  }
+
+  .program-card p {
+    margin: 0;
+    color: var(--muted);
+    flex-grow: 1;
+  }
+
+  .program-card__cta {
+    font-weight: 600;
+    color: var(--petrol);
+    font-size: 0.95rem;
+    margin-top: 0.35rem;
+  }
+
+  /* WHY US */
+  .why-grid {
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 46rem) {
+    .why-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .why-item h3 {
+    color: var(--petrol);
+    margin-bottom: 0.4rem;
+  }
+
+  .why-item p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+
+  /* CLUB */
+  .club-grid {
+    display: grid;
+    gap: clamp(2rem, 5vw, 3.5rem);
+    align-items: center;
+  }
+
+  @media (min-width: 52rem) {
+    .club-grid {
+      grid-template-columns: 0.9fr 1.1fr;
+    }
+  }
+
+  .club-intro {
+    max-width: 34rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .club-links {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .club-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    background: var(--paper);
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 500;
+    transition: border-color 0.15s ease;
+  }
+
+  .club-link:hover {
+    border-color: var(--petrol);
+    color: var(--petrol);
+  }
+
+  /* TESTIMONIALS */
+  .testimonial-grid {
+    display: grid;
+    gap: var(--gap);
+  }
+
+  @media (min-width: 46rem) {
+    .testimonial-grid {
+      grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    }
+  }
+
+  .tcard {
+    margin: 0;
+    background: var(--stone-bg);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+  }
+
+  .tcard__quote {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  .tcard__name {
+    margin: 0;
+    font-weight: 600;
+    color: var(--petrol);
+    font-size: 0.9rem;
+  }
+
+  /* PRICING */
+  .pricing-grid {
+    display: grid;
+    gap: var(--gap);
+    max-width: 52rem;
+    margin: 2rem auto 0;
+  }
+
+  @media (min-width: 40rem) {
+    .pricing-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .price-card {
+    background: var(--paper);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .price-card h3 {
+    margin-bottom: 0.35rem;
+  }
+
+  .price-card__where {
+    color: var(--muted);
+    font-size: 0.92rem;
+    min-height: 2.6em;
+  }
+
+  .price-card__amt {
+    color: var(--muted);
+    margin: 0.5rem 0 1.5rem;
+  }
+
+  .price-card__num {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .faq-wrap {
+    max-width: 48rem;
+  }
+
+  /* CTA */
+  .cta {
+    background: var(--petrol);
+    color: var(--stone);
+    border-radius: 18px;
+    padding: clamp(2.5rem, 6vw, 4rem);
+    text-align: center;
+  }
+
+  .cta h2 {
+    color: var(--stone);
+  }
+
+  .cta p {
+    max-width: 34rem;
+    margin: 0 auto 1.75rem;
+    color: oklch(0.9 0.02 155);
+  }
+
+  .cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+  }
+
+  .cta .btn--ghost {
+    color: var(--stone);
+    border-color: oklch(0.85 0.05 155);
+  }
+
+  .cta .btn--ghost:hover {
+    background: var(--stone);
+    color: var(--petrol);
+    border-color: var(--stone);
+  }
+</style>

@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import FaqBlock from '../../components/FaqBlock.astro';
+import { business } from '../../data/business';
+import { lessons } from '../../data/lessons';
+import { lessonsFaqs } from '../../data/faqs';
+import { lessonsItemListSchema, faqSchema } from '../../lib/schema';
+import { withBase } from '../../lib/paths';
+
+const schema = [lessonsItemListSchema(), faqSchema(lessonsFaqs)];
+---
+
+<BaseLayout
+  title="Chess lessons | Chelsea Chess"
+  description="Private chess lessons across London from £45/hr, online lessons worldwide from £38, Grandmaster coaching, chess in schools and corporate chess clubs. All ages and levels."
+  path="/lessons/"
+  schema={schema}
+>
+  <section class="section section--petrol">
+    <div class="wrap">
+      <span class="eyebrow">Lessons</span>
+      <h1>Chess lessons</h1>
+      <p class="lede" style="color: var(--stone);">
+        Chelsea Chess teaches one to one chess lessons in person across London
+        from £45 an hour and online worldwide from £38, plus Grandmaster
+        coaching, school programmes and corporate chess clubs. Every lesson is
+        tailored to your age, experience and goals.
+      </p>
+      <div class="index-actions">
+        <a class="btn btn--primary" href={withBase('/contact/')}>Book a lesson</a>
+        <a class="btn btn--ghost" href={`tel:${business.phoneHref}`}>
+          Call {business.phoneDisplay}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--stone">
+    <div class="wrap">
+      <p class="lede muted index-intro">
+        Pick a format to see what is covered, what it costs and the questions we
+        get asked most. Not sure which suits? Contact us and we will pair you
+        with the right coach.
+      </p>
+      <div class="grid grid--3">
+        {
+          lessons.map((l) => (
+            <ServiceCard
+              href={withBase(`/lessons/${l.slug}/`)}
+              stamp={l.priceLabel}
+              title={l.shortName}
+              summary={l.summary}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="wrap index-faq">
+      <span class="eyebrow">Answers</span>
+      <FaqBlock faqs={lessonsFaqs} heading="Questions about lessons" level="h2" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .index-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 1.5rem;
+  }
+
+  .index-intro {
+    max-width: 46rem;
+    margin-bottom: 2rem;
+  }
+
+  .index-faq {
+    max-width: 52rem;
+  }
+</style>

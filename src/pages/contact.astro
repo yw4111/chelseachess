@@ -1,0 +1,198 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { business } from '../data/business';
+import { lessons } from '../data/lessons';
+import { clubs } from '../data/clubs';
+import { withBase } from '../lib/paths';
+---
+
+<BaseLayout
+  title="Contact | Chelsea Chess"
+  description="Contact Chelsea Chess to book chess lessons or join a club. Call 020 3355 5451 or email lessons@chelseachess.co.uk and we will pair you with the right coach."
+  path="/contact/"
+>
+  <section class="section section--petrol">
+    <div class="wrap">
+      <span class="eyebrow">Get in touch</span>
+      <h1>Contact us</h1>
+      <p class="lede" style="color: var(--stone);">
+        Tell us who the lessons are for and your experience so far, and we will
+        get back to you and pair you with the right coach. Lessons run in person
+        across London and online worldwide.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--stone">
+    <div class="wrap contact-grid">
+      <!-- Contact details -->
+      <div>
+        <div class="schedule">
+          <div class="schedule__head">
+            <span>Chelsea Chess</span>
+            <span>Contact</span>
+          </div>
+          <div class="schedule__row">
+            <span class="schedule__label">Phone</span>
+            <span class="schedule__value">
+              <a href={`tel:${business.phoneHref}`}>{business.phoneDisplay}</a>
+            </span>
+          </div>
+          <div class="schedule__row">
+            <span class="schedule__label">Email</span>
+            <span class="schedule__value">
+              <a href={`mailto:${business.email}`}>{business.email}</a>
+            </span>
+          </div>
+          <div class="schedule__row">
+            <span class="schedule__label">In person</span>
+            <span class="schedule__value">Across London</span>
+          </div>
+          <div class="schedule__row">
+            <span class="schedule__label">Online</span>
+            <span class="schedule__value">Worldwide</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Enquiry form. Wired for Netlify Forms; phone and email above work
+           regardless of host. -->
+      <div>
+        <h2>Send an enquiry</h2>
+        <p class="muted">
+          Fill in your details and we will get back to you as soon as we can.
+          Fields marked with a star are needed.
+        </p>
+        <form
+          class="booking"
+          name="enquiry"
+          method="POST"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          action={withBase('/contact/thanks/')}
+        >
+          <input type="hidden" name="form-name" value="enquiry" />
+          <p class="hidden-field">
+            <label>Leave this empty <input name="bot-field" /></label>
+          </p>
+
+          <div class="field">
+            <label for="name">Your name <span aria-hidden="true">*</span></label>
+            <input id="name" name="name" type="text" required autocomplete="name" />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="email">Email <span aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" required autocomplete="email" />
+            </div>
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="interest">What are you interested in?</label>
+            <select id="interest" name="interest">
+              <option value="">Choose an option</option>
+              {lessons.map((l) => <option value={l.name}>{l.name}</option>)}
+              {clubs.map((c) => <option value={c.name}>{c.name}</option>)}
+              <option value="Not sure yet">Not sure yet</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="preference">Lesson preference</label>
+            <select id="preference" name="preference">
+              <option value="">Choose an option</option>
+              <option value="In person">In person</option>
+              <option value="Online">Online</option>
+              <option value="Flexible">Flexible</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="message">Who are the lessons for, and experience so far <span aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+          </div>
+
+          <button class="btn btn--primary" type="submit">Submit</button>
+          <p class="form-note muted">
+            Prefer to talk? Call
+            <a href={`tel:${business.phoneHref}`}>{business.phoneDisplay}</a>.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-grid {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  @media (min-width: 46rem) {
+    .contact-grid {
+      grid-template-columns: 1fr 1.2fr;
+    }
+  }
+
+  .booking {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .field {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .field-row {
+    display: grid;
+    gap: 1rem;
+  }
+
+  @media (min-width: 30rem) {
+    .field-row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .booking label {
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .booking input,
+  .booking select,
+  .booking textarea {
+    font: inherit;
+    padding: 0.6rem 0.7rem;
+    border: 1.5px solid var(--hairline);
+    border-radius: var(--radius);
+    background: var(--white);
+    color: var(--ink);
+  }
+
+  .booking input:focus-visible,
+  .booking select:focus-visible,
+  .booking textarea:focus-visible {
+    outline: 2px solid var(--petrol);
+    outline-offset: 1px;
+  }
+
+  .hidden-field {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .form-note {
+    font-size: 0.88rem;
+    margin-top: 0.25rem;
+  }
+</style>

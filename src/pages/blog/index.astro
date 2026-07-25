@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import { posts } from '../../data/posts';
+import { blogItemListSchema } from '../../lib/schema';
+import { withBase } from '../../lib/paths';
+
+const schema = [blogItemListSchema()];
+const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
+const fmt = (d: string) =>
+  new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<BaseLayout
+  title="News | Chelsea Chess"
+  description="News and chess tips from Chelsea Chess: club nights across London, kids' club updates and advice from our coaching team on how to improve your game."
+  path="/blog/"
+  schema={schema}
+>
+  <section class="section section--petrol">
+    <div class="wrap">
+      <div class="section-head">
+        <h1>Chess news</h1>
+        <p class="lede" style="color: var(--stone);">
+          Club nights, kids' club updates and tips from the Chelsea Chess coaching
+          team.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--stone">
+    <div class="wrap">
+      <div class="grid grid--3">
+        {
+          sorted.map((p) => (
+            <a class="post-card" href={withBase(`/blog/${p.slug}/`)}>
+              <Placeholder ratio="16 / 9" label="Photo" class="post-card__photo" />
+              <div class="post-card__body">
+                <time datetime={p.date}>{fmt(p.date)}</time>
+                <h2 class="post-card__title">{p.title}</h2>
+                <p class="post-card__excerpt">{p.excerpt}</p>
+                <span class="post-card__cta" aria-hidden="true">Read more &rarr;</span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .post-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(1, 31, 59, 0.06);
+    text-decoration: none;
+    color: var(--ink);
+    transition: box-shadow 0.15s ease, transform 0.15s ease;
+  }
+
+  .post-card:hover {
+    box-shadow: 0 12px 30px rgba(1, 31, 59, 0.14);
+    transform: translateY(-3px);
+  }
+
+  .post-card__photo {
+    border-radius: 0;
+  }
+
+  .post-card__body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .post-card__body time {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .post-card__title {
+    font-size: 1.2rem;
+    margin: 0.4rem 0 0.5rem;
+  }
+
+  .post-card__excerpt {
+    color: var(--muted);
+    flex-grow: 1;
+    margin-bottom: 1rem;
+  }
+
+  .post-card__cta {
+    font-weight: 700;
+    color: var(--petrol);
+  }
+</style>

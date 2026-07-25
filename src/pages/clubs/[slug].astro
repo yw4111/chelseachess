@@ -1,0 +1,173 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FaqBlock from '../../components/FaqBlock.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import { business } from '../../data/business';
+import { clubs } from '../../data/clubs';
+import { clubServiceSchema, faqSchema } from '../../lib/schema';
+import { withBase } from '../../lib/paths';
+
+export function getStaticPaths() {
+  return clubs.map((club) => ({ params: { slug: club.slug }, props: { club } }));
+}
+
+const { club } = Astro.props;
+const related = clubs.filter((c) => c.slug !== club.slug);
+const schema = [clubServiceSchema(club), faqSchema(club.faqs)];
+---
+
+<BaseLayout
+  title={`${club.name} | Chelsea Chess`}
+  description={club.directAnswer}
+  path={`/clubs/${club.slug}/`}
+  schema={schema}
+>
+  <section class="section section--petrol">
+    <div class="wrap">
+      <p class="breadcrumb">
+        <a href={withBase('/clubs/')}>Clubs</a> <span aria-hidden="true">/</span>
+        {club.shortName}
+      </p>
+      <span class="eyebrow">{club.ageLabel} &middot; {club.priceLabel}</span>
+      <h1>{club.name}</h1>
+      <p class="lede" style="color: var(--stone);">{club.directAnswer}</p>
+      <div class="detail-actions">
+        <a class="btn btn--primary" href={withBase('/contact/')}>Book a spot</a>
+        <a class="btn btn--ghost" href={`tel:${business.phoneHref}`}>
+          Call {business.phoneDisplay}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--stone">
+    <div class="wrap detail-body">
+      <div class="detail-main">
+        <Placeholder ratio="16 / 9" label="Club photo" class="detail-photo" />
+        {club.detail.map((p) => <p>{p}</p>)}
+      </div>
+
+      <aside>
+        <div class="schedule">
+          <div class="schedule__head">
+            <span>{club.shortName}</span>
+            <span>Club card</span>
+          </div>
+          <div class="schedule__row">
+            <span class="schedule__label">Ages</span>
+            <span class="schedule__value">{club.ageLabel}</span>
+          </div>
+          <div class="schedule__row">
+            <span class="schedule__label">When</span>
+            <span class="schedule__value">{club.schedule}</span>
+          </div>
+          <div class="schedule__row">
+            <span class="schedule__label">Where</span>
+            <span class="schedule__value">{club.venue}</span>
+          </div>
+          <div class="schedule__row">
+            <span class="schedule__label">Price</span>
+            <span class="schedule__value">{club.priceLabel}</span>
+          </div>
+          <div class="schedule__row">
+            <span class="schedule__label">Booking</span>
+            <span class="schedule__value">
+              <a href={`mailto:${business.email}`}>{business.email}</a>
+            </span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="wrap detail-faq">
+      <span class="eyebrow">Answers</span>
+      <FaqBlock faqs={club.faqs} heading={`${club.shortName} questions`} level="h2" />
+    </div>
+  </section>
+
+  <section class="section section--stone">
+    <div class="wrap">
+      <h2>Other clubs</h2>
+      <ul class="related-list">
+        {
+          related.map((r) => (
+            <li>
+              <a href={withBase(`/clubs/${r.slug}/`)}>
+                {r.name} <span aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .breadcrumb {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-bottom: 0.75rem;
+  }
+
+  .breadcrumb a {
+    color: var(--stone);
+  }
+
+  .detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 1.5rem;
+  }
+
+  .detail-body {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  @media (min-width: 46rem) {
+    .detail-body {
+      grid-template-columns: 1.4fr 1fr;
+    }
+  }
+
+  .detail-photo {
+    margin-bottom: 1.5rem;
+  }
+
+  .detail-main p {
+    max-width: 46rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .detail-faq {
+    max-width: 52rem;
+  }
+
+  .related-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 1.5rem;
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .related-list a {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--petrol);
+    text-decoration: none;
+  }
+
+  .related-list a:hover {
+    color: var(--amber);
+  }
+</style>

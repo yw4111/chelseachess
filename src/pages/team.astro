@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Placeholder from '../components/Placeholder.astro';
+import { business } from '../data/business';
+import { coaches } from '../data/coaches';
+import { coachPersonSchema } from '../lib/schema';
+import { withBase } from '../lib/paths';
+
+// Every coach ships as a Person entity on this page.
+const schema = coaches.filter((c) => !c.founder).map((c) => coachPersonSchema(c));
+---
+
+<BaseLayout
+  title="Meet the team | Chelsea Chess"
+  description="The Chelsea Chess coaching team: founder Cosima, who represented England at World and European Championships, Grandmaster Ravi Haria and a handpicked team of experienced coaches."
+  path="/team/"
+  schema={schema}
+>
+  <section class="section section--petrol">
+    <div class="wrap">
+      <span class="eyebrow">Our team</span>
+      <h1>Meet the team</h1>
+      <p class="lede" style="color: var(--stone);">
+        We are a small team of handpicked experts who offer tailored coaching for
+        both children and adults, to bring out the best in every player. Contact
+        us and we will personally pair you with the right coach for you.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--stone">
+    <div class="wrap">
+      <div class="grid grid--2 team-grid">
+        {
+          coaches.map((c) => (
+            <article class="coach-card">
+              <Placeholder ratio="1 / 1" label="Portrait" class="coach-card__photo" />
+              <div class="coach-card__body">
+                <div class="coach-card__head">
+                  <h2 class="coach-card__name">{c.name}</h2>
+                  <span class="coach-card__role">{c.role}</span>
+                </div>
+                <ul class="ticklist coach-card__highlights">
+                  {c.highlights.map((h) => (
+                    <li>{h}</li>
+                  ))}
+                </ul>
+                <p class="coach-card__bio">{c.bio}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--petrol">
+    <div class="wrap">
+      <h2>Find the right coach for you</h2>
+      <p class="lede" style="color: var(--stone);">
+        Call {business.phoneDisplay} or email {business.email} and we will match
+        you with a coach for your age, level and goals.
+      </p>
+      <div class="team-actions">
+        <a class="btn btn--primary" href={withBase('/contact/')}>Get in touch</a>
+        <a class="btn btn--ghost" href={withBase('/lessons/')}>See our lessons</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .team-grid {
+    margin-top: 0.5rem;
+  }
+
+  .coach-card {
+    background: var(--white);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(1, 31, 59, 0.06);
+    display: grid;
+    grid-template-columns: 34% 1fr;
+  }
+
+  @media (max-width: 34rem) {
+    .coach-card {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .coach-card__photo {
+    border-radius: 0;
+    height: 100%;
+  }
+
+  .coach-card__body {
+    padding: 1.35rem;
+  }
+
+  .coach-card__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.85rem;
+    border-bottom: 1.5px solid var(--hairline);
+    padding-bottom: 0.6rem;
+  }
+
+  .coach-card__name {
+    font-size: 1.35rem;
+    margin: 0;
+  }
+
+  .coach-card__role {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber);
+    font-weight: 700;
+  }
+
+  .coach-card__highlights {
+    margin-bottom: 0.85rem;
+    font-size: 0.92rem;
+  }
+
+  .coach-card__bio {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .team-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 1.5rem;
+  }
+</style>

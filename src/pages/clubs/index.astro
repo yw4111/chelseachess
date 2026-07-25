@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import FaqBlock from '../../components/FaqBlock.astro';
+import { business } from '../../data/business';
+import { clubs } from '../../data/clubs';
+import { clubsFaqs } from '../../data/faqs';
+import { clubsItemListSchema, faqSchema } from '../../lib/schema';
+import { withBase } from '../../lib/paths';
+
+const schema = [clubsItemListSchema(), faqSchema(clubsFaqs)];
+---
+
+<BaseLayout
+  title="Chess clubs in Chelsea | Chelsea Chess"
+  description="Weekly children's chess clubs in Chelsea for ages 5-10 and 11-18, and a monthly adult club night at The Cadogan Arms. Sessions £30, or £25 in a block. Adult tickets £5."
+  path="/clubs/"
+  schema={schema}
+>
+  <section class="section section--petrol">
+    <div class="wrap">
+      <span class="eyebrow">Clubs</span>
+      <h1>Chess clubs in Chelsea</h1>
+      <p class="lede" style="color: var(--stone);">
+        Chelsea Chess runs weekly children's chess clubs for ages 5 to 10 and 11
+        to 18, and a monthly adult club night at The Cadogan Arms. Structured,
+        supportive sessions with friendly coaches, whether you are brand new to
+        the game or already playing confidently.
+      </p>
+      <div class="index-actions">
+        <a class="btn btn--primary" href={withBase('/contact/')}>Get in touch</a>
+        <a class="btn btn--ghost" href={`tel:${business.phoneHref}`}>
+          Call {business.phoneDisplay}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--stone">
+    <div class="wrap">
+      <p class="lede muted index-intro">
+        Pick a club to see the schedule, the venue, prices and how to book.
+        Children's club bookings close 48 hours before each session.
+      </p>
+      <div class="grid grid--3">
+        {
+          clubs.map((c) => (
+            <ServiceCard
+              href={withBase(`/clubs/${c.slug}/`)}
+              stamp={c.priceLabel}
+              title={c.shortName}
+              summary={c.summary}
+              cta="View club"
+              photoLabel="Club photo"
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="wrap index-faq">
+      <span class="eyebrow">Answers</span>
+      <FaqBlock faqs={clubsFaqs} heading="Questions about our clubs" level="h2" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .index-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 1.5rem;
+  }
+
+  .index-intro {
+    max-width: 46rem;
+    margin-bottom: 2rem;
+  }
+
+  .index-faq {
+    max-width: 52rem;
+  }
+</style>

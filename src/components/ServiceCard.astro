@@ -1,0 +1,88 @@
+---
+// Image-led card, used for both lessons and clubs.
+import Placeholder from './Placeholder.astro';
+interface Props {
+  href: string;
+  stamp?: string;
+  title: string;
+  summary: string;
+  cta?: string;
+  photoLabel?: string;
+}
+
+const { href, stamp, title, summary, cta = 'Find out more', photoLabel = 'Photo' } = Astro.props;
+---
+
+<a class="service-card" href={href}>
+  <Placeholder ratio="16 / 9" label={photoLabel} class="service-card__photo" />
+  <div class="service-card__body">
+    <h3 class="service-card__title">{title}</h3>
+    <p class="service-card__summary">{summary}</p>
+    <div class="service-card__foot">
+      {stamp && <span class="service-card__price">{stamp}</span>}
+      <span class="service-card__cta" aria-hidden="true">{cta} &rarr;</span>
+    </div>
+  </div>
+</a>
+
+<style>
+  .service-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--ink);
+    box-shadow: 0 6px 20px rgba(1, 31, 59, 0.06);
+    transition: box-shadow 0.15s ease, transform 0.15s ease;
+    height: 100%;
+    text-align: center;
+  }
+
+  .service-card:hover {
+    box-shadow: 0 12px 30px rgba(1, 31, 59, 0.14);
+    transform: translateY(-3px);
+  }
+
+  .service-card__photo {
+    border-radius: 0;
+  }
+
+  .service-card__body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 1.4rem 1.25rem 1.25rem;
+  }
+
+  .service-card__title {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .service-card__summary {
+    color: var(--muted);
+    margin-bottom: 1.1rem;
+    flex-grow: 1;
+  }
+
+  .service-card__foot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  .service-card__price {
+    font-family: var(--font-display);
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .service-card__cta {
+    font-weight: 700;
+    color: var(--petrol);
+  }
+</style>

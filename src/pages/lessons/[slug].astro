@@ -1,0 +1,218 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FaqBlock from '../../components/FaqBlock.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import { business } from '../../data/business';
+import { lessons } from '../../data/lessons';
+import { lessonServiceSchema, faqSchema } from '../../lib/schema';
+import { withBase } from '../../lib/paths';
+
+export function getStaticPaths() {
+  return lessons.map((lesson) => ({ params: { slug: lesson.slug }, props: { lesson } }));
+}
+
+const { lesson } = Astro.props;
+const related = lessons.filter((l) => l.slug !== lesson.slug);
+const schema = [lessonServiceSchema(lesson), faqSchema(lesson.faqs)];
+---
+
+<BaseLayout
+  title={`${lesson.name} | Chelsea Chess`}
+  description={lesson.directAnswer}
+  path={`/lessons/${lesson.slug}/`}
+  schema={schema}
+>
+  <section class="section section--petrol">
+    <div class="wrap">
+      <p class="breadcrumb">
+        <a href={withBase('/lessons/')}>Lessons</a> <span aria-hidden="true">/</span>
+        {lesson.shortName}
+      </p>
+      <span class="eyebrow">{lesson.priceLabel}</span>
+      <h1>{lesson.name}</h1>
+      <p class="lede" style="color: var(--stone);">{lesson.directAnswer}</p>
+      <div class="detail-actions">
+        <a class="btn btn--primary" href={withBase('/contact/')}>Book a lesson</a>
+        <a class="btn btn--ghost" href={`tel:${business.phoneHref}`}>
+          Call {business.phoneDisplay}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--stone">
+    <div class="wrap detail-body">
+      <div class="detail-main">
+        <Placeholder ratio="16 / 9" label="Photo" class="detail-photo" />
+        {lesson.detail.map((p) => <p>{p}</p>)}
+
+        <h2>What is included</h2>
+        <ul class="ticklist">
+          {lesson.covered.map((w) => <li>{w}</li>)}
+        </ul>
+
+        {
+          lesson.curriculum && (
+            <>
+              <h2>A taste of what you will cover</h2>
+              <div class="curriculum">
+                {lesson.curriculum.map((g) => (
+                  <div class="curriculum__stage">
+                    <h3>{g.stage}</h3>
+                    <ul class="ticklist">
+                      {g.items.map((it) => (
+                        <li>{it}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </>
+          )
+        }
+      </div>
+
+      <aside>
+        <div class="schedule">
+          <div class="schedule__head">
+            <span>{lesson.shortName}</span>
+            <span>Summary</span>
+          </div>
+          <div class="schedule__row">
+            <span class="schedule__label">Price</span>
+            <span class="schedule__value">{lesson.priceLabel}</span>
+          </div>
+          <div class="schedule__row">
+            <span class="schedule__label">Format</span>
+            <span class="schedule__value">One to one</span>
+          </div>
+          <div class="schedule__row">
+            <span class="schedule__label">Levels</span>
+            <span class="schedule__value">Beginner to advanced</span>
+          </div>
+          <div class="schedule__row">
+            <span class="schedule__label">Booking</span>
+            <span class="schedule__value">
+              <a href={`mailto:${business.email}`}>{business.email}</a>
+            </span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="wrap detail-faq">
+      <span class="eyebrow">Answers</span>
+      <FaqBlock faqs={lesson.faqs} heading={`${lesson.shortName} questions`} level="h2" />
+    </div>
+  </section>
+
+  <section class="section section--stone">
+    <div class="wrap">
+      <h2>Other lessons</h2>
+      <ul class="related-list">
+        {
+          related.map((r) => (
+            <li>
+              <a href={withBase(`/lessons/${r.slug}/`)}>
+                {r.name} <span aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .breadcrumb {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-bottom: 0.75rem;
+  }
+
+  .breadcrumb a {
+    color: var(--stone);
+  }
+
+  .detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 1.5rem;
+  }
+
+  .detail-body {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  @media (min-width: 46rem) {
+    .detail-body {
+      grid-template-columns: 1.5fr 1fr;
+    }
+  }
+
+  .detail-main p {
+    max-width: 46rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .detail-photo {
+    margin-bottom: 1.5rem;
+  }
+
+  .detail-main h2 {
+    margin-top: 2rem;
+  }
+
+  .curriculum {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 40rem) {
+    .curriculum {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .curriculum__stage h3 {
+    color: var(--petrol);
+    margin-bottom: 0.6rem;
+  }
+
+  .curriculum__stage .ticklist {
+    font-size: 0.95rem;
+  }
+
+  .detail-faq {
+    max-width: 52rem;
+  }
+
+  .related-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 1.5rem;
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .related-list a {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--petrol);
+    text-decoration: none;
+  }
+
+  .related-list a:hover {
+    color: var(--amber);
+  }
+</style>
